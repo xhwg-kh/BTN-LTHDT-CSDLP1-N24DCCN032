@@ -5,6 +5,34 @@
 
 Hệ thống quản lý nhân viên, khách hàng, nhà cung cấp, vật tư, hóa đơn và chi tiết hóa đơn; hỗ trợ tìm kiếm, lọc thời gian, thống kê, trao đổi dữ liệu CSV và hoàn tác thao tác.
 
+## Demo giao diện và chức năng hệ thống
+
+### Giao diện chính
+![Giao diện chính](Demo/01_GiaoDienChinh.jpg)
+
+### Quản lý vật tư
+![Quản lý vật tư](Demo/02_QuanLyVatTu.jpg)
+
+### Quản lý nhân viên
+![Quản lý nhân viên](Demo/03_QuanLyNhanVien.jpg)
+
+### Quản lý khách hàng
+![Quản lý khách hàng](Demo/04_QuanLyKhachHang.jpg)
+
+### Quản lý nhà cung cấp
+![Quản lý nhà cung cấp](Demo/05_QuanLyNhaCungCap.jpg)
+
+### Quản lý hóa đơn và chi tiết hóa đơn
+![Quản lý hóa đơn](Demo/06_QuanLyHoaDon.jpg)
+
+### Thống kê Top 10 vật tư xuất nhiều và doanh thu
+![Thống kê vật tư](Demo/07_ThongKeTop10.jpg)
+
+### Đọc và ghi dữ liệu CSV
+![Đọc ghi CSV](Demo/08_DocGhiCSV.jpg)
+
+---
+
 ## 1. Chức năng hiện có
 
 Các chức năng dưới đây đã có mã xử lý trong bản dự án này:
@@ -219,23 +247,4 @@ Script cần `sqlcmd`, tài khoản Windows có quyền tạo/xóa CSDL và SQL 
 
 Các ca integration xóa/nạp dữ liệu trong CSDL kiểm thử trước mỗi ca; chỉ dùng CSDL dành riêng cho kiểm thử. Kết quả các bộ test dữ liệu không thay thế việc kiểm thử thao tác giao diện, nhập/xuất file và phím tắt bằng tay.
 
-## 8. Lỗi thường gặp
 
-| Hiện tượng | Cách kiểm tra |
-|---|---|
-| Không nhận lệnh `java`, `javac` hoặc `mvn` | Kiểm tra JDK, Maven và biến `PATH`; mở lại terminal sau khi cấu hình. |
-| Không tìm thấy `vn.quanlyvattu.mmenu` | Chạy tại thư mục chứa `pom.xml`, biên dịch trước và dùng đúng classpath như hướng dẫn. |
-| Thiếu JDBC driver | Chạy lại lệnh chuẩn bị thư viện Maven; bảo đảm `target/dependency/*` có trong classpath. |
-| Không kết nối được SQL Server | Kiểm tra dịch vụ SQL Server, TCP/IP, hostname/cổng và tên CSDL trong `db.url`. |
-| Login failed khi mở dữ liệu | Kiểm tra SQL login, mật khẩu, quyền trên `QuanLyVatTu` và các biến môi trường đang ghi đè cấu hình. |
-| Lỗi chứng chỉ TLS | Kiểm tra chứng chỉ; với máy thử local có thể dùng `trustServerCertificate=true` như mục cấu hình. |
-| Trùng khóa hoặc lỗi khóa ngoại | Dùng mã mới; tạo bản ghi được tham chiếu trước; kiểm tra dữ liệu phụ thuộc trước khi xóa. |
-| Lỗi ngày hoặc tệp CSV | Giao diện dùng `dd/MM/yyyy`, CSV dùng `yyyy-MM-dd`; kiểm tra tiêu đề, định dạng và bản ghi được báo lỗi. |
-
-## 9. Tài liệu và hướng phát triển
-
-- [Hướng dẫn DAO và dịch vụ dữ liệu](HUONG_DAN_DAO_MO_RONG.md): API, transaction, quy tắc CSV và Undo. Một số ghi chú bàn giao trong tài liệu này còn mô tả thời điểm trước khi tích hợp; cách sử dụng giao diện hiện tại được trình bày trong README này.
-- [Phân công.docx](<Phân công.docx>): phân công trách nhiệm các thành viên.
-- [Lược đồ CSDL](<Lược đồ CSDL quan hệ đồ án vật tư (1).docx>): tài liệu thiết kế dữ liệu của nhóm.
-
-Các hướng cần phát triển thêm gồm xuất PDF, quản lý tài khoản/phân quyền thực tế, lịch sử Undo bền vững/Redo và quản lý tồn kho nếu mở rộng nghiệp vụ.
