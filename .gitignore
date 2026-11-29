@@ -1,2 +1,7 @@
 # Cau hinh cuc bo chua thong tin dang nhap CSDL.
 /config/database.properties
+
+# Cac file sinh ra khi bien dich
+/target/
+/out/
+*.class
